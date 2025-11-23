@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes - FinanzasPro</title>
+    <link rel="stylesheet" href="src/css/main.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div>
+                <div class="logo"><i class="ri-wallet-3-fill"></i> FinanzasPro</div>
+                <nav class="nav-links">
+                    <a href="panel.html"><i class="ri-dashboard-line"></i> Panel</a>
+                    <a href="reportes.html" class="active"><i class="ri-pie-chart-line"></i> Reportes</a>
+                    <a href="configuracion.html"><i class="ri-settings-4-line"></i> Configuración</a>
+                </nav>
+            </div>
+            <div class="user-mini">
+                <div class="avatar" id="avatarInicial">U</div>
+                <div style="flex:1;">
+                    <small style="display:block; color:#888;">Usuario</small>
+                    <b id="nombreUsuario">Cargando...</b>
+                </div>
+                <a href="#" id="btnLogout" title="Salir" style="color: var(--danger);"><i class="ri-logout-box-r-line"></i></a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="header-bar">
+                <div class="welcome-text">
+                    <h1>Historial Financiero 📊</h1>
+                    <p>Analiza cómo han evolucionado tus gastos mes a mes.</p>
+                </div>
+            </div>
+
+            <div class="card-glass" style="margin-bottom: 25px; padding: 25px;">
+                <h3 style="margin-top:0;">Evolución de Gastos</h3>
+                <div style="height: 300px;">
+                    <canvas id="graficoHistorial"></canvas>
+                </div>
+            </div>
+
+            <div class="transaction-list">
+                <div class="list-header">
+                    <h3>Desglose por Mes</h3>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; padding: 10px; border-bottom: 2px solid #f1f5f9; font-weight: 600; color: var(--text-grey);">
+                    <div>Mes</div>
+                    <div style="text-align: center;">Cant. Movimientos</div>
+                    <div style="text-align: right;">Total Gastado</div>
+                </div>
+                
+                <div id="listaMeses">
+                    <p style="text-align:center; padding:20px;">Cargando historial...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="src/js/reportes.js"></script>
+</body>
+</html>
